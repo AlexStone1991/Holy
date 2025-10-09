@@ -1,0 +1,307 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<style>
+    .repertoire-section {
+        padding: 80px 0;
+    }
+    
+    .genre-tab {
+        background: rgba(26, 26, 26, 0.8);
+        border: 2px solid #DC143C;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 30px;
+        transition: all 0.3s ease;
+    }
+    
+    .genre-tab:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(220, 20, 60, 0.3);
+    }
+    
+    .genre-title {
+        color: #DC143C;
+        font-family: 'Oswald', sans-serif;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #DC143C;
+        padding-bottom: 10px;
+    }
+    
+    .song-list {
+        columns: 2;
+        column-gap: 30px;
+    }
+    
+    .song-item {
+        break-inside: avoid;
+        margin-bottom: 8px;
+        padding: 5px 0;
+        border-bottom: 1px solid rgba(220, 20, 60, 0.2);
+    }
+    
+    .song-item:last-child {
+        border-bottom: none;
+    }
+    
+    @media (max-width: 768px) {
+        .song-list {
+            columns: 1;
+        }
+    }
+    
+    /* Анимация появления песен */
+    @keyframes slideInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .song-item {
+        animation: slideInUp 0.5s ease forwards;
+        opacity: 0;
+    }
+    
+    /* Задержки для анимаций */
+    .song-item:nth-child(1) { animation-delay: 0.1s; }
+    .song-item:nth-child(2) { animation-delay: 0.2s; }
+    .song-item:nth-child(3) { animation-delay: 0.3s; }
+    .song-item:nth-child(4) { animation-delay: 0.4s; }
+    .song-item:nth-child(5) { animation-delay: 0.5s; }
+</style>
+
+<!-- Герой секция репертуара -->
+<section class="repertoire-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center" data-aos="fade-down">
+                <h1 class="hs-heading display-3 mb-4">НАШ РЕПЕРТУАР</h1>
+                <p class="lead fs-4">Более 150 песен разных стилей и эпох</p>
+                <div class="text-danger mb-4">
+                    <i class="bi bi-music-note-list" style="font-size: 4rem;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Попса -->
+<section class="repertoire-section bg-dark">
+    <div class="container">
+        <div class="genre-tab" data-aos="fade-up">
+            <h2 class="genre-title">
+                <i class="bi bi-star-fill"></i> ПОПСА
+            </h2>
+            <div class="song-list">
+                <div class="song-item">Artik & Asti — Грустный дэнс</div>
+                <div class="song-item">Artik & Asti — Девочка танцуй</div>
+                <div class="song-item">Artik & Asti — Истеричка</div>
+                <div class="song-item">Anna Asti — Затмила</div>
+                <div class="song-item">Anna Asti — Царица (cover NS)</div>
+                <div class="song-item">Anna Asti — По барам</div>
+                <div class="song-item">Dabro — Юность</div>
+                <div class="song-item">Dabro — На часах ноль ноль</div>
+                <div class="song-item">DJ Smash и Nivesta - Позвони мне, позвони</div>
+                <div class="song-item">GAYAZOV$ BROTHER - Малиновая лада</div>
+                <div class="song-item">Iowa — Бьет бит</div>
+                <div class="song-item">Rauf & Faik, Niletto — Если тебе будет грустно</div>
+                <div class="song-item">Zdob si zdob — Видели ночь</div>
+                <div class="song-item">Zivert — Beverly hills</div>
+                <div class="song-item">Zivert — ЯТЛ</div>
+                <div class="song-item">Zivert — Многоточия</div>
+                <div class="song-item">Амега — Лететь</div>
+                <div class="song-item">Артур Пирожков — Алкоголичка</div>
+                <div class="song-item">Артур Пирожков — Зацепила</div>
+                <div class="song-item">Баста — Сансара</div>
+                <div class="song-item">Иванушки int. — Тополиный пух</div>
+                <div class="song-item">Лолита — На Титанике</div>
+                <div class="song-item">Люся Чеботина — Солнце Монако</div>
+                <div class="song-item">Люся Чеботина — За бывшего</div>
+                <div class="song-item">Максим — Знаешь ли ты</div>
+                <div class="song-item">Отпетые мошенники — Люби меня, люби</div>
+                <div class="song-item">Руки вверх — 18 мне уже</div>
+                <div class="song-item">Руки вверх — Он тебя целует</div>
+                <div class="song-item">Лера Массква — на 7 этаже</div>
+                <div class="song-item">Серебро — Между нами любовь</div>
+                <div class="song-item">Стас Костюшкин — Женщина, я не танцую</div>
+                <div class="song-item">Чай вдвоем — Белое платье</div>
+                <div class="song-item">Хабиб — Ягода-малинка</div>
+                <div class="song-item">Элджей & Feduk — Розовое вино</div>
+                <div class="song-item">Юлия Савичева – Привет</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Рок -->
+<section class="repertoire-section">
+    <div class="container">
+        <div class="genre-tab" data-aos="fade-up" data-aos-delay="100">
+            <h2 class="genre-title">
+                <i class="bi bi-lightning-charge"></i> РОК
+            </h2>
+            <div class="song-list">
+                <div class="song-item">AC/DC — Highway to hell</div>
+                <div class="song-item">AC/DC — Back in black</div>
+                <div class="song-item">Alice Merton — No roots</div>
+                <div class="song-item">Brithey Spears — Baby one more time (rock version)</div>
+                <div class="song-item">Blur — Song2</div>
+                <div class="song-item">Bon Jovi — It's my life</div>
+                <div class="song-item">Cranberries — Zombie</div>
+                <div class="song-item">Deep Purple — Smoke on the water</div>
+                <div class="song-item">Eurythmics — Sweet Dreams</div>
+                <div class="song-item">Linkin park & Стрыкало — Наше лето</div>
+                <div class="song-item">Louna — Мама</div>
+                <div class="song-item">Louna — Сделай громче</div>
+                <div class="song-item">Nirvana — Smells like teen spirit</div>
+                <div class="song-item">Scorpions — Wind of change</div>
+                <div class="song-item">Queen — We will rock you</div>
+                <div class="song-item">Queen – Show must go on</div>
+                <div class="song-item">White Stripes — Seven Nation Army</div>
+                <div class="song-item">Антон Токарев — Седьмой лепесток</div>
+                <div class="song-item">Ария — Беспечный ангел</div>
+                <div class="song-item">Ария — Колизей</div>
+                <div class="song-item">Ария — Улица роз</div>
+                <div class="song-item">Би-2/Чичерина – Мой рок-н-ролл</div>
+                <div class="song-item">Братья Грим - Кустурица</div>
+                <div class="song-item">Братья Грим - Ресницы</div>
+                <div class="song-item">Женя Трофимов — Поезда</div>
+                <div class="song-item">Жуки — Батарейка</div>
+                <div class="song-item">Жуки — Танкист</div>
+                <div class="song-item">Земфира – Искала</div>
+                <div class="song-item">Земфира — Почему</div>
+                <div class="song-item">Земфира — Ромашки</div>
+                <div class="song-item">Звери — Все, что тебя касается</div>
+                <div class="song-item">Звери — Для тебя</div>
+                <div class="song-item">Звери — До скорой встречи</div>
+                <div class="song-item">Звери — Дожди—пистолеты</div>
+                <div class="song-item">Звери — Напитки покрепче</div>
+                <div class="song-item">Звери — Районы—Кварталы</div>
+                <div class="song-item">Звери — Рома, извини</div>
+                <div class="song-item">Король и Шут — Камнем по голове</div>
+                <div class="song-item">Король и Шут — Охотник</div>
+                <div class="song-item">Король и Шут — Кукла колдуна</div>
+                <div class="song-item">Король и Шут — Прыгнуть со сколы</div>
+                <div class="song-item">Король и Шут — Лесник</div>
+                <div class="song-item">Король и Шут — Дурак и молния</div>
+                <div class="song-item">Король и Шут — Ром</div>
+                <div class="song-item">Король и Шут — Проклятый старый дом</div>
+                <div class="song-item">Король и Шут — Танец злобного гения</div>
+                <div class="song-item">Король и Шут — Ели мясо мужики</div>
+                <div class="song-item">Король и Шут — Ведьма и осел</div>
+                <div class="song-item">Король и Шут — Медведь</div>
+                <div class="song-item">Кино – Группа крови</div>
+                <div class="song-item">Кино/Полина Гагарина - Кукушка</div>
+                <div class="song-item">Ленинград — В Питере пить</div>
+                <div class="song-item">Ленинград — Вояж</div>
+                <div class="song-item">Ленинград — Экспонат</div>
+                <div class="song-item">Люмен — Сид и Нэнси</div>
+                <div class="song-item">Сплин — Выхода нет</div>
+                <div class="song-item">Сплин — Моё сердце</div>
+                <div class="song-item">Сплин — Орбит без сахара</div>
+                <div class="song-item">Чичерина — Ту-лу-ла</div>
+                <div class="song-item">Ляпис Трубецкой — Капитал</div>
+                <div class="song-item">Ляпис Трубецкой — Евпатория</div>
+                <div class="song-item">Леприконсы — Хали-гали</div>
+                <div class="song-item">Порнофильмы – Я так соскучился</div>
+                <div class="song-item">Мумий Тролль — Медведица</div>
+                <div class="song-item">Мумий Тролль, Filatov & Karas - Amore Море, Goodbye</div>
+                <div class="song-item">Нервы – Кофе мой друг</div>
+                <div class="song-item">Танцы минус — Половинка</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Ретро -->
+<section class="repertoire-section bg-dark">
+    <div class="container">
+        <div class="genre-tab" data-aos="fade-up" data-aos-delay="200">
+            <h2 class="genre-title">
+                <i class="bi bi-vinyl"></i> РЕТРО
+            </h2>
+            <div class="song-list">
+                <div class="song-item">Instrumental – Lily Was Here</div>
+                <div class="song-item">Gloria Gaynor — I Will Survive</div>
+                <div class="song-item">Ray Parker Jr. — Ghostbusters (rock version)</div>
+                <div class="song-item">Haddaway — What Is Love</div>
+                <div class="song-item">Shocking blue — Venus</div>
+                <div class="song-item">Tina Turner — The Best</div>
+                <div class="song-item">Roxette — Listen to your heart</div>
+                <div class="song-item">Wham — Last Christmas</div>
+                <div class="song-item">Александр Серов – Мадонна</div>
+                <div class="song-item">Алсу — Иногда</div>
+                <div class="song-item">Алла Пугачева — Позови меня с собой</div>
+                <div class="song-item">Андрей Губин — Ночь</div>
+                <div class="song-item">Андрей Губин — Девушки как звезды</div>
+                <div class="song-item">Браво — Любите девушки</div>
+                <div class="song-item">Бременские музыканты — Заехали на час</div>
+                <div class="song-item">Бременские музыканты — Песня друзей</div>
+                <div class="song-item">Бременские музыканты — Песня трубадура</div>
+                <div class="song-item">Валерия — Часики</div>
+                <div class="song-item">Веселые ребята — Розовые розы</div>
+                <div class="song-item">Виктор Салтыков (Форум) – Белая ночь</div>
+                <div class="song-item">Владимир Кузьмин — 5 минут до дома твоего</div>
+                <div class="song-item">Владимир Кузьмин — Эй, Красотка</div>
+                <div class="song-item">Владимир Кузьмин — Сибирские морозы</div>
+                <div class="song-item">Демо — Солнышко в руках</div>
+                <div class="song-item">Земляне — Трава у дома</div>
+                <div class="song-item">Из фильмов — Облака белогривые лошадки</div>
+                <div class="song-item">Из фильмов — Пока часы 12 бьют</div>
+                <div class="song-item">Из фильмов — Прекрасное далеко</div>
+                <div class="song-item">Ирина Аллегрова — Угонщица</div>
+                <div class="song-item">Ирина Аллегрова — С днем рождения</div>
+                <div class="song-item">Краски — Я люблю тебя Сергей</div>
+                <div class="song-item">Нина Бродская — Январская вьюга</div>
+                <div class="song-item">Мираж — Музыка нас связала</div>
+                <div class="song-item">Натали — Новогодние игрушки</div>
+                <div class="song-item">Татьяна Буланова - Мой ненаглядный</div>
+                <div class="song-item">Юра Шатунов — Седая Ночь</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA секция -->
+<section class="hs-section bg-danger">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="hs-heading display-5 mb-4">ХОТИТЕ УСЛЫШАТЬ СВОЮ ЛЮБИМУЮ ПЕСНЮ?</h2>
+                <p class="lead mb-4">Мы можем разучить специально для вашего мероприятия!</p>
+                <a href="https://wa.me/79534273479" class="btn btn-dark btn-lg">
+                    <i class="bi bi-whatsapp"></i> ОБСУДИТЬ РЕПЕРТУАР
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Анимация появления песен при скролле
+    document.addEventListener('DOMContentLoaded', function() {
+        const songItems = document.querySelectorAll('.song-item');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        songItems.forEach(item => {
+            observer.observe(item);
+        });
+    });
+</script>
+{% endblock %}

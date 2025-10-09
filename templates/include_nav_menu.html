@@ -1,59 +1,79 @@
 {% load static %}
-<nav class="navbar navbar-expand-lg navbar-light bg-transparent py-3">
+<nav class="navbar navbar-expand-lg navbar-dark py-3" style="background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(10px);">
     <div class="container">
         <!-- Логотип и название -->
-        <a class="navbar-brand" href="{% url 'landing' %}" style="font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: black !important;">
-            Mi Mary
+        <a class="navbar-brand" href="{% url 'landing' %}" style="font-family: 'Oswald', sans-serif; font-size: 2rem; font-weight: 900; color: #DC143C !important; text-transform: uppercase; letter-spacing: 2px;">
+            Главная
         </a>
 
         <!-- Кнопка для мобильного меню -->
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
             <span class="navbar-toggler-icon"></span>
         </button>
 
         <!-- Основное меню -->
-        <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
-            <ul class="navbar-nav">
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav align-items-center">
                 <li class="nav-item mx-2">
-                    <a class="nav-link" href="{% url 'about' %}" style="color: black !important; font-size: 0.9rem; font-weight: 500;">О нас</a>
+                    <a class="nav-link position-relative" href="{% url 'about' %}" 
+                       style="color: white !important; font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">
+                       О нас
+                       <span class="position-absolute bottom-0 start-0 w-0 bg-danger" style="height: 2px; transition: width 0.3s ease;"></span>
+                    </a>
                 </li>
                 <li class="nav-item mx-2">
-                    <a class="nav-link" href="{% url 'landing' %}#service_list" style="color: black !important; font-size: 0.9rem; font-weight: 500;">Услуги</a>
+                    <a class="nav-link position-relative" href="{% url 'track_list' %}" 
+                       style="color: white !important; font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">
+                       Репертуар
+                       <span class="position-absolute bottom-0 start-0 w-0 bg-danger" style="height: 2px; transition: width 0.3s ease;"></span>
+                    </a>
                 </li>
                 <li class="nav-item mx-2">
-                    <a class="nav-link" href="{% url 'landing' %}#reviews" style="color: black !important; font-size: 0.9rem; font-weight: 500;">Отзывы</a>
+                    <a class="nav-link position-relative" href="{% url 'landing' %}#reviews" 
+                       style="color: white !important; font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">
+                       Отзывы
+                       <span class="position-absolute bottom-0 start-0 w-0 bg-danger" style="height: 2px; transition: width 0.3s ease;"></span>
+                    </a>
                 </li>
                 <li class="nav-item mx-2">
-                    <a class="nav-link" href="{% url 'landing' %}#free-slots" style="color: black !important; font-size: 0.9rem; font-weight: 500;">Свободные окошки</a>
+                    <a class="nav-link position-relative" href="{% url 'create_review' %}" 
+                       style="color: white !important; font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">
+                       Оставить отзыв
+                       <span class="position-absolute bottom-0 start-0 w-0 bg-danger" style="height: 2px; transition: width 0.3s ease;"></span>
+                    </a>
                 </li>
-                <li class="nav-item mx-2">
-                    <a class="nav-link" href="{% url 'create_review' %}" style="color: black !important; font-size: 0.9rem; font-weight: 500;">Оставить отзыв</a>
+                
+                <!-- Кнопка связи (только на десктопе) -->
+                <li class="nav-item mx-2 d-none d-lg-block">
+                    <a href="https://wa.me/79534273479" class="btn btn-danger btn-sm" 
+                       style="font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">
+                       <i class="bi bi-whatsapp"></i> Написать
+                    </a>
                 </li>
+
                 {% if user.is_staff %}
                 <li class="nav-item mx-2">
-                    <a class="nav-link" href="{% url 'orders' %}" style="color: black !important; font-size: 0.9rem; font-weight: 500;">Заявки</a>
-                </li>
-                <li class="nav-item mx-2">
-                    <a class="nav-link" href="{% url 'admin:index' %}" style="color: black !important; font-size: 0.9rem; font-weight: 500;">
-                        <i class="bi bi-gear-fill"></i> Админ-панель
+                    <a class="nav-link" href="{% url 'admin:index' %}" 
+                       style="color: #FF8C00 !important; font-size: 0.9rem; font-weight: 600;">
+                        <i class="bi bi-gear-fill"></i> Админ
                     </a>
                 </li>
                 {% endif %}
             </ul>
         </div>
-
-        <!-- Кнопки входа/профиля -->
-        <div class="d-flex">
-            {% if user.is_authenticated %}
-                <a class="btn btn-outline-dark me-2" href="{% url 'profile_detail' %}">{{user.username}}</a>
-                <form action="{% url 'logout' %}" method="post" class="d-inline">
-                    {% csrf_token %}
-                    <button type="submit" class="btn btn-outline-dark">Выйти</button>
-                </form>
-            {% else %}
-                <a class="btn btn-outline-dark me-2" href="{% url 'login' %}">Вход</a>
-                <a class="btn btn-dark" href="{% url 'register' %}">Регистрация</a>
-            {% endif %}
-        </div>
     </div>
 </nav>
+
+<style>
+    .nav-link:hover {
+        color: #DC143C !important;
+    }
+    
+    .nav-link:hover span {
+        width: 100% !important;
+    }
+    
+    .navbar-toggler:focus {
+        box-shadow: 0 0 0 2px #DC143C;
+    }
+</style>

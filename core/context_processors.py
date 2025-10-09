@@ -18,6 +18,11 @@ def menu_items(request):
             "icon_class": "bi-person",
         },
         {
+            "name": "Репертуар",
+            "url": reverse("track_list") + "#top",
+            "icon_class": "bi-house",
+        },
+        {
             "name": "Отзывы",
             "url": reverse("landing") + "#reviews",
             "icon_class": "bi-chat-dots",

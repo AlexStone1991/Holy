@@ -1,5 +1,5 @@
 from django.shortcuts import render, HttpResponse, redirect
-from .models import Reviews
+from .models import Reviews, Song, VideoVK
 from .forms import ReviewForm
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
@@ -19,13 +19,22 @@ from django.views.generic import TemplateView, ListView, DetailView, CreateView
 class AboutView(TemplateView):
     template_name = 'about.html'
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        videos = VideoVK.objects.filter(is_active=True)
+        context["videos"] = videos
+        return context 
+
+class TrackListView(TemplateView):
+    template_name = 'track_list.html'
+
 class LandingView(TemplateView):
     template_name = 'landing.html'
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         show_all = self.request.GET.get('show_all', False)
-        all_reviews = Reviews.objects.filter(is_published=True)
+        all_reviews = Reviews.objects.filter(status='published')
         total_reviews = all_reviews.count()
         reviews = all_reviews[:6] if not show_all else all_reviews
 
@@ -38,6 +47,20 @@ class LandingView(TemplateView):
     
 class ThanksViews(TemplateView):
     template_name = 'thanks.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        pop_songs = Song.objects.filter(genre="pop", is_active=True).order_by("title")
+        rock_songs = Song.objects.filter(genre="rock", is_active=True).order_by("title")
+        retro_songs = Song.objects.filter(genre="retro", is_active=True).order_by("title")
+
+        context.update({
+            "pop_song": pop_songs,
+            "rock_songs": rock_songs,
+            "retro_songs": retro_songs,
+        })
+        return context
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -55,8 +78,8 @@ class ThanksViews(TemplateView):
 class ReviewsCreateView(CreateView):
     model = Reviews
     form_class = ReviewForm
-    template_name = "create_reviews.html"
-    success_url = reverse_lazy('thanks', kwargs={'source': 'create_reviews'})
+    template_name = "create_review.html"
+    success_url = reverse_lazy('thanks', kwargs={'source': 'create_review'})
 
     def form_valid(self, form):
         messages.success(self.request, "Ваш отзыв отправлен на модерацию.")

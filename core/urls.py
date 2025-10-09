@@ -8,6 +8,7 @@ from django.urls import path, include
 from core.sitemap import StaticViewSitemap
 from core.views import (
     LandingView,
+    TrackListView,
     ThanksViews,
     ReviewsCreateView,
     AboutView
@@ -21,7 +22,8 @@ urlpatterns = [
     path('', LandingView.as_view(), name='landing'),
     path('thanks/<str:source>/', ThanksViews.as_view(), name='thanks'),
     path('about/', AboutView.as_view(), name='about'),
-    path('create_reviews/', ReviewsCreateView.as_view(), name='create_reviews'),
+    path("track_list/", TrackListView.as_view(), name="track_list"),
+    path('create_reviews/', ReviewsCreateView.as_view(), name='create_review'),
     path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='django.contrib.sitemaps.views.sitemap'),
     path('robots.txt', TemplateView.as_view(template_name='robots.txt', content_type='text/plain')),
 ]

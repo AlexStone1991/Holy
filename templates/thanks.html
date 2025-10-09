@@ -1,23 +1,128 @@
 {% extends 'base.html' %}
+{% load static %}
 
-{% block title %}
-{{title}}
-{% endblock %}
+{% block title %}{{ title }}{% endblock %}
 
 {% block content %}
-    <div class="container mt-5">
-    <div class="p-5 mb-4 border border-dark rounded-3" style="background-color: rgba(255, 255, 255, 0.06);">
-        <div class="container-fluid py-5 text-center">
-            <h1 class="display-5 fw-bold">{{ title }}</h1>
-            <p class="fs-4">{{ message }}</p>
-            <p id="countdown">Вы будете перенаправлены на главную страницу через <span id="time">5</span> секунд.</p>
-        <a href="{% url 'landing' %}" class="btn btn-dark mt-3">
-            <i class="bi bi-house-door"></i> Вернуться на главную
-        </a>
+<style>
+    .thanks-section {
+        padding: 100px 0;
+        background: linear-gradient(135deg, #000000 0%, #1A1A1A 50%, #400000 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+    }
+    
+    .thanks-container {
+        background: rgba(26, 26, 26, 0.9);
+        border: 3px solid #DC143C;
+        border-radius: 20px;
+        padding: 50px 30px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 20px 40px rgba(220, 20, 60, 0.3);
+        text-align: center;
+    }
+    
+    .thanks-icon {
+        font-size: 4rem;
+        color: #DC143C;
+        margin-bottom: 20px;
+    }
+    
+    .thanks-title {
+        color: #DC143C;
+        font-family: 'Oswald', sans-serif;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+    }
+    
+    .thanks-message {
+        color: #FFFFFF;
+        font-size: 1.2rem;
+        line-height: 1.6;
+        margin-bottom: 30px;
+    }
+    
+    .countdown-text {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 1rem;
+        margin-bottom: 25px;
+    }
+    
+    .countdown-number {
+        color: #DC143C;
+        font-weight: bold;
+        font-size: 1.2rem;
+    }
+    
+    .btn-back {
+        background: linear-gradient(45deg, #DC143C, #FF8C00);
+        border: none;
+        color: white;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        padding: 15px 30px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+    
+    .btn-back:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(220, 20, 60, 0.4);
+        color: white;
+    }
+    
+    .pulse-animation {
+        animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); }
+    }
+</style>
+
+<section class="thanks-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8">
+                <div class="thanks-container" data-aos="zoom-in">
+                    <!-- Иконка -->
+                    <div class="thanks-icon pulse-animation">
+                        <i class="bi bi-check-circle-fill"></i>
+                    </div>
+                    
+                    <!-- Заголовок -->
+                    <h1 class="thanks-title display-4">
+                        {{ title }}
+                    </h1>
+                    
+                    <!-- Сообщение -->
+                    <p class="thanks-message">
+                        {{ message }}
+                    </p>
+                    
+                    <!-- Таймер -->
+                    <p class="countdown-text">
+                        Вы будете перенаправлены на главную страницу через 
+                        <span class="countdown-number" id="time">5</span> секунд.
+                    </p>
+                    
+                    <!-- Кнопка -->
+                    <a href="{% url 'landing' %}" class="btn-back">
+                        <i class="bi bi-house-door"></i> ВЕРНУТЬСЯ НА ГЛАВНУЮ
+                    </a>
+                </div>
+            </div>
         </div>
     </div>
-</div>
-
+</section>
 {% endblock %}
 
 {% block extra_js %}
@@ -34,6 +139,9 @@ document.addEventListener('DOMContentLoaded', function() {
             window.location.href = "{% url 'landing' %}";
         }
     }, 1000);
+    
+    // Добавляем анимацию для цифр обратного отсчета
+    countdownElement.style.transition = 'all 0.3s ease';
 });
 </script>
 {% endblock %}

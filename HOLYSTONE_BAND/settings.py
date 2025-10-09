@@ -40,13 +40,14 @@ ROOT_URLCONF = 'HOLYSTONE_BAND.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                "core.context_processors.menu_items"
             ],
         },
     },
@@ -102,6 +103,8 @@ INTERNAL_IPS = ['127.0.0.1']
 
 STATIC_URL = 'static/'
 
+TELEGRAM_BOT_API_KEY = os.getenv("TELEGRAM_BOT_API_KEY")
+TELEGRAM_USER_ID = os.getenv("TELEGRAM_USER_ID")
 MISTRAL_API_KEY = os.getenv("MISTRAL_API_KEY")
 
 MISTRAL_MODERATIONS_GRADES = {
@@ -116,7 +119,7 @@ MISTRAL_MODERATIONS_GRADES = {
     "pii": 0.1,  # личная информация
 }
 
-LOGIN_URL = reverse_lazy("login")
-LOGIN_REDIRECT_URL = reverse_lazy("landing")
-LOGOUT_REDIRECT_URL = reverse_lazy("landing")
+# LOGIN_URL = reverse_lazy("login")
+# LOGIN_REDIRECT_URL = reverse_lazy("landing")
+# LOGOUT_REDIRECT_URL = reverse_lazy("landing")
 

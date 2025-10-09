@@ -1,5 +1,5 @@
 # импорт из настроек MISTRAL_MODERATIONS_GRADES
-from mi_mary.settings import MISTRAL_MODERATIONS_GRADES, MISTRAL_API_KEY
+from HOLYSTONE_BAND.settings import MISTRAL_MODERATIONS_GRADES, MISTRAL_API_KEY
 import os
 from dotenv import load_dotenv
 from mistralai import Mistral

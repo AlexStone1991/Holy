@@ -1,11 +1,252 @@
 {% extends 'base.html' %}
+{% load static %}
+
 {% block content %}
-<div class="container mt-5">
-    <h2>Оставить отзыв</h2>
-    <form method="post" enctype="multipart/form-data">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit" class="btn btn-outline-dark">Отправить</button>
-    </form>
-</div>
+<style>
+    .review-form-section {
+        padding: 80px 0;
+        background: linear-gradient(135deg, #000000 0%, #1A1A1A 50%, #400000 100%);
+        min-height: 100vh;
+    }
+    
+    .review-form-container {
+        background: rgba(26, 26, 26, 0.9);
+        border: 2px solid #DC143C;
+        border-radius: 15px;
+        padding: 40px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 15px 35px rgba(220, 20, 60, 0.2);
+    }
+    
+    .form-title {
+        color: #DC143C;
+        font-family: 'Oswald', sans-serif;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+    
+    .form-label {
+        color: #FFFFFF;
+        font-weight: 600;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 0.9rem;
+    }
+    
+    .form-control {
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px solid rgba(220, 20, 60, 0.3);
+        border-radius: 8px;
+        color: #FFFFFF;
+        padding: 12px 15px;
+        transition: all 0.3s ease;
+    }
+    
+    .form-control:focus {
+        background: rgba(255, 255, 255, 0.15);
+        border-color: #DC143C;
+        box-shadow: 0 0 0 0.2rem rgba(220, 20, 60, 0.25);
+        color: #FFFFFF;
+    }
+    
+    .form-control::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+    }
+    
+    .rating-stars {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+    
+    .rating-star {
+        font-size: 2rem;
+        color: rgba(255, 255, 255, 0.3);
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .rating-star:hover,
+    .rating-star.active {
+        color: #FFD700;
+        transform: scale(1.2);
+    }
+    
+    .btn-submit {
+        background: linear-gradient(45deg, #DC143C, #FF8C00);
+        border: none;
+        color: white;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        padding: 15px 30px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        width: 100%;
+        margin-top: 20px;
+    }
+    
+    .btn-submit:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(220, 20, 60, 0.4);
+    }
+    
+    .form-text {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.8rem;
+        margin-top: 5px;
+    }
+    
+    textarea.form-control {
+        min-height: 120px;
+        resize: vertical;
+    }
+</style>
+
+<section class="review-form-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8">
+                <div class="review-form-container" data-aos="fade-up">
+                    <h1 class="form-title display-5">
+                        <i class="bi bi-chat-heart"></i> ОСТАВИТЬ ОТЗЫВ
+                    </h1>
+                    
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <!-- Имя -->
+                        <div class="mb-4">
+                            <label for="{{ form.client_name.id_for_label }}" class="form-label">
+                                <i class="bi bi-person"></i> Ваше имя
+                            </label>
+                            {{ form.client_name }}
+                            {% if form.client_name.help_text %}
+                                <div class="form-text">{{ form.client_name.help_text }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Рейтинг -->
+                        <div class="mb-4">
+                            <label class="form-label">
+                                <i class="bi bi-star"></i> Ваша оценка
+                            </label>
+                            <div class="rating-stars" id="ratingStars">
+                                {% for i in "12345" %}
+                                    <span class="rating-star" data-rating="{{ forloop.counter }}">
+                                        <i class="bi bi-star{% if forloop.counter <= form.rating.value %}fill{% endif %}"></i>
+                                    </span>
+                                {% endfor %}
+                            </div>
+                            {{ form.rating }}
+                        </div>
+                        
+                        <!-- Текст отзыва -->
+                        <div class="mb-4">
+                            <label for="{{ form.text.id_for_label }}" class="form-label">
+                                <i class="bi bi-chat-text"></i> Текст отзыва
+                            </label>
+                            {{ form.text }}
+                            {% if form.text.help_text %}
+                                <div class="form-text">{{ form.text.help_text }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Кнопка отправки -->
+                        <button type="submit" class="btn-submit">
+                            <i class="bi bi-send"></i> ОТПРАВИТЬ ОТЗЫВ
+                        </button>
+                    </form>
+                    
+                    <!-- Дополнительная информация -->
+                    <div class="text-center mt-4">
+                        <p class="small" style="color: rgba(255, 255, 255, 0.27);">
+                            <i class="bi bi-info-circle"></i> 
+                            Все отзывы проходят модерацию перед публикацией
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // JavaScript для звезд рейтинга
+    document.addEventListener('DOMContentLoaded', function() {
+        const stars = document.querySelectorAll('.rating-star');
+        const ratingInput = document.getElementById('{{ form.rating.id_for_label }}');
+        
+        stars.forEach(star => {
+            star.addEventListener('click', function() {
+                const rating = this.getAttribute('data-rating');
+                ratingInput.value = rating;
+                
+                // Обновляем отображение звезд
+                stars.forEach(s => {
+                    const starIcon = s.querySelector('i');
+                    const starRating = s.getAttribute('data-rating');
+                    
+                    if (starRating <= rating) {
+                        starIcon.className = 'bi bi-star-fill';
+                        s.classList.add('active');
+                    } else {
+                        starIcon.className = 'bi bi-star';
+                        s.classList.remove('active');
+                    }
+                });
+            });
+            
+            // Эффект при наведении
+            star.addEventListener('mouseenter', function() {
+                const rating = this.getAttribute('data-rating');
+                
+                stars.forEach(s => {
+                    const starIcon = s.querySelector('i');
+                    const starRating = s.getAttribute('data-rating');
+                    
+                    if (starRating <= rating) {
+                        starIcon.className = 'bi bi-star-fill';
+                    } else {
+                        starIcon.className = 'bi bi-star';
+                    }
+                });
+            });
+            
+            star.addEventListener('mouseleave', function() {
+                const currentRating = ratingInput.value || 0;
+                
+                stars.forEach(s => {
+                    const starIcon = s.querySelector('i');
+                    const starRating = s.getAttribute('data-rating');
+                    
+                    if (starRating <= currentRating) {
+                        starIcon.className = 'bi bi-star-fill';
+                        s.classList.add('active');
+                    } else {
+                        starIcon.className = 'bi bi-star';
+                        s.classList.remove('active');
+                    }
+                });
+            });
+        });
+        
+        // Инициализация текущего рейтинга
+        if (ratingInput.value) {
+            stars.forEach(star => {
+                const starIcon = star.querySelector('i');
+                const starRating = star.getAttribute('data-rating');
+                
+                if (starRating <= ratingInput.value) {
+                    starIcon.className = 'bi bi-star-fill';
+                    star.classList.add('active');
+                }
+            });
+        }
+    });
+</script>
 {% endblock %}
