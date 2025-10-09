@@ -27,6 +27,21 @@ class AboutView(TemplateView):
 
 class TrackListView(TemplateView):
     template_name = 'track_list.html'
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        
+        # Используем list() чтобы принудительно загрузить данные
+        pop_songs = Song.objects.filter(genre='pop', is_active=True).order_by('artist', 'title')
+        rock_songs = Song.objects.filter(genre='rock', is_active=True).order_by('artist', 'title')
+        retro_songs = Song.objects.filter(genre='retro', is_active=True).order_by('artist', 'title')
+        
+        context.update({
+            'pop_songs': pop_songs,
+            'rock_songs': rock_songs, 
+            'retro_songs': retro_songs,
+        })
+        return context
 
 class LandingView(TemplateView):
     template_name = 'landing.html'
@@ -47,20 +62,6 @@ class LandingView(TemplateView):
     
 class ThanksViews(TemplateView):
     template_name = 'thanks.html'
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-
-        pop_songs = Song.objects.filter(genre="pop", is_active=True).order_by("title")
-        rock_songs = Song.objects.filter(genre="rock", is_active=True).order_by("title")
-        retro_songs = Song.objects.filter(genre="retro", is_active=True).order_by("title")
-
-        context.update({
-            "pop_song": pop_songs,
-            "rock_songs": rock_songs,
-            "retro_songs": retro_songs,
-        })
-        return context
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
