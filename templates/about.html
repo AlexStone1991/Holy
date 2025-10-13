@@ -3,24 +3,84 @@
 
 {% block content %}
 <style>
-    .video-gallery {
+    .video-gallery, .photo-gallery {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-        gap: 30px;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 25px;
         margin: 40px 0;
+        justify-items: center;
     }
     
-    .video-item {
+    .video-item, .photo-item {
         background: rgba(26, 26, 26, 0.8);
         border: 2px solid #DC143C;
         border-radius: 15px;
-        padding: 20px;
+        padding: 5px;
         transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        max-width: 365px;
     }
     
-    .video-item:hover {
+    .video-item:hover, .photo-item:hover {
         transform: translateY(-5px);
         box-shadow: 0 10px 25px rgba(220, 20, 60, 0.3);
+    }
+    
+    /* Фиксированный размер как в VK */
+    .vertical-video-container, .photo-container {
+        width: 265px;
+        height: 540px;
+        border-radius: 10px;
+        overflow: hidden;
+        background-color: #000;
+    }
+    
+    .vertical-video-container iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+    
+    .photo-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+    
+    .video-title, .photo-title {
+        color: #DC143C;
+        font-family: 'Oswald', sans-serif;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin: 15px 0 10px 0;
+        font-size: 1.1rem;
+        text-align: center;
+    }
+    
+    /* Для фото галереи - 3 в ряд сверху, 2 в ряд снизу */
+    .photo-gallery-top {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .photo-gallery-bottom {
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    @media (max-width: 768px) {
+        .photo-gallery-top {
+            grid-template-columns: 1fr;
+        }
+        
+        .photo-gallery-bottom {
+            grid-template-columns: 1fr;
+        }
     }
 </style>
 
@@ -30,6 +90,7 @@
             <div class="col-lg-8 mx-auto text-center">
                 <h1 class="hs-heading display-3 mb-4">О НАС</h1>
                 <p class="lead fs-4">HOLYSTONE - это энергия, страсть и настоящий рок-н-ролл!</p>
+                <p class="lead fs-4">Наши выступления</p>
             </div>
         </div>
         
@@ -37,16 +98,16 @@
         <div class="video-gallery">
             {% for video in videos %}
             <div class="video-item" data-aos="fade-up">
-                <h4 class="text-danger mb-3">{{ video.title }}</h4>
-                <div class="ratio ratio-16x9">
+                <h4 class="video-title">{{ video.title }}</h4>
+                <div class="vertical-video-container">
                     <iframe src="{{ video.vk_url }}" 
                             frameborder="0" 
                             allowfullscreen
-                            style="border-radius: 10px;">
+                            allow="autoplay; encrypted-media; fullscreen; picture-in-picture;">
                     </iframe>
                 </div>
-                {% if video.description %}
-                <p class="mt-3 text-white-50">{{ video.description }}</p>
+                {% if video.descriprion %}
+                <p class="mt-3 text-white-50 text-center">{{ video.descriprion }}</p>
                 {% endif %}
             </div>
             {% empty %}
@@ -60,7 +121,7 @@
         <div class="row mt-5">
             <div class="col-lg-6" data-aos="fade-right">
                 <h3 class="hs-heading mb-4">НАША ИСТОРИЯ</h3>
-                <p>HOLYSTONE - кавер-группа, которая зажигает сцены своими мощными исполнениями легендарных рок-хитов.</p>
+                <p>HOLYSTONE - кавер-группа, которая зажигает сцены своими мощными исполнениями легендарных хитов.</p>
                 <p>Мы объединяем лучшие песни разных эпох и стилей, создавая незабываемые музыкальные впечатления.</p>
             </div>
             <div class="col-lg-6" data-aos="fade-left">
@@ -71,6 +132,59 @@
                     <li class="mb-2"><i class="bi bi-check-circle text-danger me-2"></i> Энергичные выступления</li>
                     <li class="mb-2"><i class="bi bi-check-circle text-danger me-2"></i> Индивидуальный подход</li>
                 </ul>
+            </div>
+        </div>
+        
+        <!-- Фото галерея музыкантов -->
+        <div class="row mt-5">
+            <div class="col-12 text-center">
+                <h2 class="hs-heading display-4 mb-5">НАША КОМАНДА</h2>
+            </div>
+        </div>
+        
+        <!-- Первый ряд - 3 фото -->
+        <div class="photo-gallery photo-gallery-top">
+            <div class="photo-item" data-aos="fade-up">
+                <h4 class="photo-title">Вокалист</h4>
+                <div class="photo-container">
+                    <img src="{% static 'images/vocalist.jpg' %}" alt="Вокалист HOLYSTONE">
+                </div>
+                <p class="mt-3 text-white-50 text-center">Имя Фамилия</p>
+            </div>
+            
+            <div class="photo-item" data-aos="fade-up" data-aos-delay="100">
+                <h4 class="photo-title">Гитарист</h4>
+                <div class="photo-container">
+                    <img src="{% static 'images/guitarist.jpg' %}" alt="Гитарист HOLYSTONE">
+                </div>
+                <p class="mt-3 text-white-50 text-center">Имя Фамилия</p>
+            </div>
+            
+            <div class="photo-item" data-aos="fade-up" data-aos-delay="200">
+                <h4 class="photo-title">Барабанщик</h4>
+                <div class="photo-container">
+                    <img src="{% static 'images/drummer.jpg' %}" alt="Барабанщик HOLYSTONE">
+                </div>
+                <p class="mt-3 text-white-50 text-center">Имя Фамилия</p>
+            </div>
+        </div>
+        
+        <!-- Второй ряд - 2 фото -->
+        <div class="photo-gallery photo-gallery-bottom">
+            <div class="photo-item" data-aos="fade-up">
+                <h4 class="photo-title">Бас-гитарист</h4>
+                <div class="photo-container">
+                    <img src="{% static 'images/bassist.jpg' %}" alt="Бас-гитарист HOLYSTONE">
+                </div>
+                <p class="mt-3 text-white-50 text-center">Имя Фамилия</p>
+            </div>
+            
+            <div class="photo-item" data-aos="fade-up" data-aos-delay="100">
+                <h4 class="photo-title">Клавишник</h4>
+                <div class="photo-container">
+                    <img src="{% static 'images/keyboardist.jpg' %}" alt="Клавишник HOLYSTONE">
+                </div>
+                <p class="mt-3 text-white-50 text-center">Имя Фамилия</p>
             </div>
         </div>
     </div>

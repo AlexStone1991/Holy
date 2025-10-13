@@ -5,7 +5,7 @@ from .models import Reviews, Song, VideoVK
 
 @admin.register(Reviews)
 class ReviewAdmin(admin.ModelAdmin):
-    list_display = ["id", "client_name", "rating", "status", "created_at"]
+    list_display = ["id", "client_name", "text", "rating", "status", "created_at"]
     list_filter = ["status", "rating"]
     actions = ["publish_reviews"]
 
